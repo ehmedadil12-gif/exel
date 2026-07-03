@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📘 المرجع الشامل · دوال إكسل</title>
+    <style>
+        /* ============================================================
+           style.css - التصميم الموحد
+           ============================================================ */
+
+        /* ===== إعادة تعيين وإعدادات أساسية ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* الألوان الأساسية */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #a5b4fc;
+            --primary-glow: rgba(99, 102, 241, 0.12);
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+
+            /* ألوان الخلفية والنص */
+            --bg-start: #eef2ff;
+            --bg-end: #e0e7ff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --surface: rgba(255, 255, 255, 0.6);
+            --surface-solid: #ffffff;
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 20px 60px rgba(99, 102, 241, 0.06);
+            --border: #e2e8f0;
+            --radius: 24px;
+            --radius-sm: 14px;
+            --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        /* ===== الثيم الداكن ===== */
+        [data-theme="dark"] {
+            --bg-start: #0b1120;
+            --bg-end: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --surface: rgba(30, 41, 59, 0.65);
+            --surface-solid: #1e293b;
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --border: #334155;
+            --primary-glow: rgba(99, 102, 241, 0.1);
+        }
+
+        /* ===== الجسم ===== */
+        body {
+            font-family: var(--font);
+            background: linear-gradient(145deg, var(--bg-start), var(--bg-end));
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 1.5rem;
+            transition: background 0.6s ease, color 0.4s ease;
+            line-height: 1.8;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== خلفية متحركة ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 30%, var(--primary-glow) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 60%);
+            animation: bgFloat 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgFloat {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(-1%, 2%) scale(1.02) rotate(1deg);
+            }
+            66% {
+                transform: translate(2%, -1%) scale(0.98) rotate(-1deg);
+            }
+            100% {
+                transform: translate(-1%, 1%) scale(1.01) rotate(0.5deg);
+            }
+        }
+
+        /* ===== الحاوية ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: containerIn 0.8s ease-out;
+        }
+
+        @keyframes containerIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== الهيدر ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            padding: 1.2rem 2rem;
+            background: var(--surface);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 2.5rem;
+            transition: all var(--transition);
+            animation: slideDown 0.7s ease-out;
+        }
+
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header:hover {
+            border-color: var(--primary);
+            box-shadow: 0 25px 60px var(--primary-glow);
+        }
+
+        .header-brand h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header-brand .sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            -webkit-text-fill-color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ===== التنقل بين الصفحات ===== */
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            transition: all var(--transition);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 25px rgba(99, 102, 241, 0.35);
+        }
+
+        /* ===== زر تبديل الثيم ===== */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            transition: all var(--transition);
+            user-select: none;
+            font-weight: 600;
+            color: var(--text-secondary);
+            backdrop-filter: blur(12px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.04);
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .toggle-track {
+            width: 44px;
+            height: 24px;
+            border-radius: 30px;
+            background: #cbd5e1;
+            position: relative;
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .toggle-track {
+            background: #334155;
+        }
+
+        .toggle-thumb {
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="dark"] .toggle-thumb {
+            transform: translateX(20px);
+        }
+
+        /* ===== التبويبات ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            backdrop-filter: blur(20px) saturate(160%);
+            padding: 0.6rem;
+            border-radius: 60px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.8rem;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all var(--transition);
+            flex: 1 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 25px rgba(99, 102, 241, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== المحتوى ===== */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== بطاقات الدوال ===== */
+        .func-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .func-card {
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-radius: var(--radius);
+            padding: 1.6rem 1.8rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .func-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            opacity: 0;
+            transition: all var(--transition);
+        }
+
+        .func-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px var(--primary-glow);
+        }
+
+        .func-card:hover::before {
+            opacity: 1;
+        }
+
+        .func-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            background: var(--primary-glow);
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .func-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 0.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .func-purpose {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 0.2rem 0 0.3rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .func-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .func-example {
+            background: var(--bg-start);
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--radius-sm);
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            position: relative;
+            z-index: 1;
+            transition: all var(--transition);
+        }
+
+        .func-card:hover .func-example {
+            border-color: var(--primary);
+        }
+
+        .func-example span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .func-how {
+            background: var(--primary-glow);
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--radius-sm);
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            border-right: 4px solid var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .func-how code {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.1rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        [data-theme="dark"] .func-how code {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===== القواعد الذهبية ===== */
+        .golden-rules {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .rule-card {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.6rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+            text-align: center;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .rule-card .num {
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .rule-card .text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .rule-card .text code {
+            background: var(--primary-glow);
+            padding: 0.1rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ===== التذيير ===== */
+        .footer {
+            text-align: center;
+            padding: 2rem 0 0.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer span {
+            color: var(--primary);
+        }
+
+        /* ===== سكرول مخصص ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        /* ===== استجابة ===== */
+        @media (max-width: 992px) {
+            .func-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.8rem;
+            }
+            .header {
+                padding: 1rem 1.2rem;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                border-radius: 20px;
+            }
+            .header-brand h1 {
+                font-size: 1.4rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .nav-links a {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            .theme-toggle {
+                justify-content: center;
+                padding: 0.3rem 0.8rem;
+            }
+            .tabs {
+                border-radius: 20px;
+                gap: 0.2rem;
+                padding: 0.3rem;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            .tab-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.75rem;
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+            .func-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .func-card {
+                padding: 1.2rem 1rem;
+                border-radius: 18px;
+            }
+            .func-name {
+                font-size: 1.1rem;
+            }
+            .golden-rules {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-brand h1 {
+                font-size: 1.1rem;
+            }
+            .header-brand .sub {
+                font-size: 0.75rem;
+            }
+            .func-example {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        /* ===== دعم المتصفحات القديمة ===== */
+        @supports not (backdrop-filter: blur(20px)) {
+            .header,
+            .tabs,
+            .func-card,
+            .rule-card {
+                background: var(--surface-solid);
+            }
+            [data-theme="dark"] .header,
+            [data-theme="dark"] .tabs,
+            [data-theme="dark"] .func-card,
+            [data-theme="dark"] .rule-card {
+                background: #1e293b;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-brand">
+                <h1>📘 دوال إكسل · المرجع النهائي</h1>
+                <div class="sub">كل دالة مع شرح · مثال · طريقة الاستخدام</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <nav class="nav-links">
+                    <a href="index.html" class="active">📌 الدوال</a>
+                    <a href="questions.html">📝 الأسئلة</a>
+                    <a href="shortcuts.html">⌨️ اختصارات</a>
+                </nav>
+                <div class="theme-toggle" id="themeToggle" role="button" aria-label="تبديل الوضع">
+                    <span>🌙</span>
+                    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                    <span>☀️</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs" id="tabContainer">
+            <button class="tab-btn active" data-tab="tab1">📊 دوال أساسية</button>
+            <button class="tab-btn" data-tab="tab2">⚖️ دوال شرطية</button>
+            <button class="tab-btn" data-tab="tab3">📅 تاريخ ووقت</button>
+            <button class="tab-btn" data-tab="tab4">✂️ دوال نصوص</button>
+            <button class="tab-btn" data-tab="tab5">🔍 دوال بحث</button>
+            <button class="tab-btn" data-tab="tab6">🔄 دوال تانية</button>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: دوال أساسية - الحساب والجمع -->
+        <!-- ============================================================= -->
+        <div class="tab-content active" id="tab1">
+            <div class="func-grid">
+
+                <!-- 1. SUM -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=SUM(نطاق)</div>
+                    <div class="func-purpose">💰 الجمع</div>
+                    <div class="func-desc">بتجمع كل الأرقام اللي بتحدديها في النطاق.</div>
+                    <div class="func-example"><span>=SUM</span>(A1:A10) ← بتجمع من A1 لـ A10</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> اكتب <code>=SUM(</code> ثم حدد الخلايا، ثم <code>)</code> Enter.</div>
+                </div>
+
+                <!-- 2. AVERAGE -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=AVERAGE(نطاق)</div>
+                    <div class="func-purpose">📈 المعدل</div>
+                    <div class="func-desc">بتحسب معدل الأرقام (المجموع ÷ العدد).</div>
+                    <div class="func-example"><span>=AVERAGE</span>(B2:B20) ← معدل العلامات من B2 لـ B20</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=AVERAGE(</code> + النطاق + <code>)</code>.</div>
+                </div>
+
+                <!-- 3. MAX -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=MAX(نطاق)</div>
+                    <div class="func-purpose">🏆 الأكبر</div>
+                    <div class="func-desc">بتجيب أكبر رقم بالقائمة.</div>
+                    <div class="func-example"><span>=MAX</span>(C1:C50) ← أعلى علامة</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=MAX(</code> + النطاق + <code>)</code>.</div>
+                </div>
+
+                <!-- 4. MIN -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=MIN(نطاق)</div>
+                    <div class="func-purpose">📉 الأصغر</div>
+                    <div class="func-desc">بتجيب أصغر رقم بالقائمة.</div>
+                    <div class="func-example"><span>=MIN</span>(D5:D15) ← أقل علامة</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=MIN(</code> + النطاق + <code>)</code>.</div>
+                </div>
+
+                <!-- 5. COUNT -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=COUNT(نطاق)</div>
+                    <div class="func-purpose">🔢 العد (أرقام فقط)</div>
+                    <div class="func-desc">بتعد الخلايا اللي فيها أرقام بس (بتتجاهل النصوص والفارغ).</div>
+                    <div class="func-example"><span>=COUNT</span>(E1:E100) ← كم طالب عنده علامة</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=COUNT(</code> + النطاق + <code>)</code>.</div>
+                </div>
+
+                <!-- 6. COUNTA -->
+                <div class="func-card">
+                    <span class="func-badge">📊 أساسية</span>
+                    <div class="func-name">=COUNTA(نطاق)</div>
+                    <div class="func-purpose">📋 العد (كل شي)</div>
+                    <div class="func-desc">بتعد الخلايا اللي مو فاضية، أرقام أو كلام.</div>
+                    <div class="func-example"><span>=COUNTA</span>(F1:F50) ← كم اسم مكتوب</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=COUNTA(</code> + النطاق + <code>)</code>.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: دوال شرطية - IF أهم وحدة -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab2">
+            <div class="func-grid">
+
+                <!-- 7. IF -->
+                <div class="func-card">
+                    <span class="func-badge">⚖️ شرطية</span>
+                    <div class="func-name">=IF(شرط; نعم; لا)</div>
+                    <div class="func-purpose">⭐ الشرطية (الأهم)</div>
+                    <div class="func-desc">إذا تحقق الشرط اعمل هيك، إذا لأ اعمل هيك.</div>
+                    <div class="func-example"><span>=IF</span>(G2>=50, "ناجح", "راسب") ← إذا العلامة 50 وفوق ناجح، وإلا راسب</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=IF(الشرط, القيمة_إذا_صح, القيمة_إذا_غلط)</code></div>
+                </div>
+
+                <!-- 8. SUMIF -->
+                <div class="func-card">
+                    <span class="func-badge">⚖️ شرطية</span>
+                    <div class="func-name">=SUMIF(نطاق; معيار; [نطاق_الجمع])</div>
+                    <div class="func-purpose">💰 جمع بشرط</div>
+                    <div class="func-desc">بتجمع بس اللي بيحققوا شرط.</div>
+                    <div class="func-example"><span>=SUMIF</span>(A2:A10, "ذكور", B2:B10) ← جمع علامات الذكور بس</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=SUMIF(نطاق_الشرط, المعيار, نطاق_الجمع)</code></div>
+                </div>
+
+                <!-- 9. COUNTIF -->
+                <div class="func-card">
+                    <span class="func-badge">⚖️ شرطية</span>
+                    <div class="func-name">=COUNTIF(نطاق; معيار)</div>
+                    <div class="func-purpose">🔢 عد بشرط</div>
+                    <div class="func-desc">بتعد بس اللي بيحققوا شرط.</div>
+                    <div class="func-example"><span>=COUNTIF</span>(C2:C100, "ناجح") ← كم واحد ناجح</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=COUNTIF(النطاق, المعيار)</code>. النص بين تنصيص <code>" "</code>.</div>
+                </div>
+
+                <!-- COUNTIFS (إضافية) -->
+                <div class="func-card">
+                    <span class="func-badge">⚖️ شرطية</span>
+                    <div class="func-name">=COUNTIFS(نطاق1; شرط1; نطاق2; شرط2)</div>
+                    <div class="func-purpose">🔢🔢 عد بشروط متعددة</div>
+                    <div class="func-desc">بتعد الخلايا اللي تحقق أكتر من شرط معاً.</div>
+                    <div class="func-example"><span>=COUNTIFS</span>(C2:C20,">500", D2:D20,"كوباني")</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=COUNTIFS(نطاق1, شرط1, نطاق2, شرط2, ...)</code></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 3: دوال التاريخ والوقت -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab3">
+            <div class="func-grid">
+
+                <!-- 10. TODAY -->
+                <div class="func-card">
+                    <span class="func-badge">📅 تاريخ</span>
+                    <div class="func-name">=TODAY()</div>
+                    <div class="func-purpose">📆 اليوم</div>
+                    <div class="func-desc">بتجيب تاريخ اليوم تلقائياً.</div>
+                    <div class="func-example"><span>=TODAY()</span> ← 04/10/2026</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> اكتب <code>=TODAY()</code> واضغط Enter.</div>
+                </div>
+
+                <!-- 11. YEAR / MONTH / DAY -->
+                <div class="func-card">
+                    <span class="func-badge">📅 تاريخ</span>
+                    <div class="func-name">=YEAR / =MONTH / =DAY</div>
+                    <div class="func-purpose">📆 تفكيك التاريخ</div>
+                    <div class="func-desc">بتفك التاريخ للسنة/الشهر/اليوم.</div>
+                    <div class="func-example"><span>=YEAR</span>(A1) ← إذا A1 فيها 04/10/2026 بتعطيك 2026</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=YEAR(خلية_التاريخ)</code> أو <code>=MONTH(خلية_التاريخ)</code> أو <code>=DAY(خلية_التاريخ)</code></div>
+                </div>
+
+                <!-- NOW -->
+                <div class="func-card">
+                    <span class="func-badge">📅 تاريخ</span>
+                    <div class="func-name">=NOW()</div>
+                    <div class="func-purpose">🕐 الآن</div>
+                    <div class="func-desc">بتجيب التاريخ والوقت الحالي معاً.</div>
+                    <div class="func-example"><span>=NOW()</span> ← 04/10/2026 14:30</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> اكتب <code>=NOW()</code> واضغط Enter.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 4: دوال نصية - للكلام -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab4">
+            <div class="func-grid">
+
+                <!-- 12. LEFT -->
+                <div class="func-card">
+                    <span class="func-badge">✂️ نصوص</span>
+                    <div class="func-name">=LEFT(نص; عدد)</div>
+                    <div class="func-purpose">⬅️ يسار</div>
+                    <div class="func-desc">بتجيب أول كم حرف من النص.</div>
+                    <div class="func-example"><span>=LEFT</span>("محمد أحمد", 4) ← بتعطي "محمد"</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=LEFT(النص, عدد_الأحرف)</code></div>
+                </div>
+
+                <!-- 13. RIGHT -->
+                <div class="func-card">
+                    <span class="func-badge">✂️ نصوص</span>
+                    <div class="func-name">=RIGHT(نص; عدد)</div>
+                    <div class="func-purpose">➡️ يمين</div>
+                    <div class="func-desc">بتجيب آخر كم حرف من النص.</div>
+                    <div class="func-example"><span>=RIGHT</span>("0541234567", 4) ← بتعطي "4567"</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=RIGHT(النص, عدد_الأحرف)</code></div>
+                </div>
+
+                <!-- 14. LEN -->
+                <div class="func-card">
+                    <span class="func-badge">✂️ نصوص</span>
+                    <div class="func-name">=LEN(نص)</div>
+                    <div class="func-purpose">📏 الطول</div>
+                    <div class="func-desc">بتعد كم حرف بالنص.</div>
+                    <div class="func-example"><span>=LEN</span>(A1) ← طول الاسم</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=LEN(النص)</code></div>
+                </div>
+
+                <!-- 15. CONCATENATE / & -->
+                <div class="func-card">
+                    <span class="func-badge">✂️ نصوص</span>
+                    <div class="func-name">=CONCATENATE أو &</div>
+                    <div class="func-purpose">🔗 دمج</div>
+                    <div class="func-desc">بتدمج نصين أو أكتر في نص واحد.</div>
+                    <div class="func-example"><span>=A1 & " " & B1</span> ← بدمج الاسم + فراغ + الكنية</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=CONCATENATE(نص1, نص2, ...)</code> أو <code>=نص1 & نص2</code></div>
+                </div>
+
+                <!-- MID -->
+                <div class="func-card">
+                    <span class="func-badge">✂️ نصوص</span>
+                    <div class="func-name">=MID(نص; بداية; عدد)</div>
+                    <div class="func-purpose">✂️ من المنتصف</div>
+                    <div class="func-desc">بتجيب عدد محدد من الأحرف من منتصف النص.</div>
+                    <div class="func-example"><span>=MID</span>("محمد أحمد", 4, 3) ← بتعطي "د أ"</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=MID(النص, موضع_البداية, عدد_الأحرف)</code></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 5: دوال البحث - أهم شي للمشاريع -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab5">
+            <div class="func-grid">
+
+                <!-- 16. VLOOKUP -->
+                <div class="func-card">
+                    <span class="func-badge">🔍 بحث</span>
+                    <div class="func-name">=VLOOKUP(قيمة; جدول; عمود; [تقريبي])</div>
+                    <div class="func-purpose">🔍 البحث العمودي (الأهم)</div>
+                    <div class="func-desc">بتدوري على قيمة بعمود وبتجيبي اللي جنبها.</div>
+                    <div class="func-example">عندك كود الطالب بعمود A والاسم بعمود B<br><span>=VLOOKUP</span>(101, A2:B100, 2, 0) ← جيب اسم الطالب كوده 101</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=VLOOKUP(القيمة_المبحوثة, الجدول, رقم_العمود, 0)</code> (0 للمطابقة التامة)</div>
+                </div>
+
+                <!-- 17. MATCH -->
+                <div class="func-card">
+                    <span class="func-badge">🔍 بحث</span>
+                    <div class="func-name">=MATCH(قيمة; نطاق; [نوع])</div>
+                    <div class="func-purpose">📍 المطابقة</div>
+                    <div class="func-desc">بتجيب رقم صف القيمة في النطاق.</div>
+                    <div class="func-example"><span>=MATCH</span>("أحمد", A2:A20, 0) ← أحمد بالصف رقم 5 مثلاً</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=MATCH(القيمة, النطاق, 0)</code> (0 للمطابقة التامة)</div>
+                </div>
+
+                <!-- 18. INDEX -->
+                <div class="func-card">
+                    <span class="func-badge">🔍 بحث</span>
+                    <div class="func-name">=INDEX(جدول; صف; عمود)</div>
+                    <div class="func-purpose">📋 الفهرس</div>
+                    <div class="func-desc">بتجيب قيمة من صف وعمود معين في الجدول.</div>
+                    <div class="func-example"><span>=INDEX</span>(A2:C20, 5, 2) ← قيمة الصف 5 العمود 2</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=INDEX(الجدول, رقم_الصف, رقم_العمود)</code></div>
+                </div>
+
+                <!-- LOOKUP -->
+                <div class="func-card">
+                    <span class="func-badge">🔍 بحث</span>
+                    <div class="func-name">=LOOKUP(قيمة; نطاق_بحث; نطاق_نتيجة)</div>
+                    <div class="func-purpose">🔍 بحث عام</div>
+                    <div class="func-desc">تبحث عن قيمة وترجع القيمة المقابلة لها.</div>
+                    <div class="func-example"><span>=LOOKUP</span>(A2, B2:B10, C2:C10) ← تبحث عن A2 في B وترجع C</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=LOOKUP(القيمة, نطاق_البحث, نطاق_النتيجة)</code></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 6: دوال تانية مهمة -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab6">
+            <div class="func-grid">
+
+                <!-- 19. ROUND -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=ROUND(رقم; عدد_المنازل)</div>
+                    <div class="func-purpose">🔄 التقريب</div>
+                    <div class="func-desc">بتقرب الرقم لفاصلة معينة.</div>
+                    <div class="func-example"><span>=ROUND</span>(85.678, 1) ← 85.7</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=ROUND(الرقم, عدد_المنازل)</code></div>
+                </div>
+
+                <!-- 20. IFERROR -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=IFERROR(صيغة; قيمة_بديلة)</div>
+                    <div class="func-purpose">🛡️ إذا خطأ</div>
+                    <div class="func-desc">إذا الصيغة طلعت خطأ #N/A بتعطيك كلام بديل.</div>
+                    <div class="func-example"><span>=IFERROR</span>(VLOOKUP(A2,A2:B20,2,0), "مو موجود") ← إذا ما لقى الطالب اكتبي "مو موجود" بدل الخطأ</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=IFERROR(الصيغة, القيمة_البديلة)</code></div>
+                </div>
+
+                <!-- ROUNDUP -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=ROUNDUP(رقم; عدد_المنازل)</div>
+                    <div class="func-purpose">⬆️ تقريب لأعلى</div>
+                    <div class="func-desc">بتقرب الرقم لأعلى (بعيداً عن الصفر).</div>
+                    <div class="func-example"><span>=ROUNDUP</span>(85.671, 1) ← 85.7</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=ROUNDUP(الرقم, عدد_المنازل)</code></div>
+                </div>
+
+                <!-- ROUNDDOWN -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=ROUNDDOWN(رقم; عدد_المنازل)</div>
+                    <div class="func-purpose">⬇️ تقريب لأدنى</div>
+                    <div class="func-desc">بتقرب الرقم لأدنى (نحو الصفر).</div>
+                    <div class="func-example"><span>=ROUNDDOWN</span>(85.679, 1) ← 85.6</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=ROUNDDOWN(الرقم, عدد_المنازل)</code></div>
+                </div>
+
+                <!-- EVEN / ODD -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=EVEN / =ODD</div>
+                    <div class="func-purpose">🔢 زوجي / فردي</div>
+                    <div class="func-desc">EVEN بتقرب لأقرب عدد زوجي، ODD لأقرب عدد فردي (لأعلى).</div>
+                    <div class="func-example"><span>=EVEN</span>(3.2) ← 4 &nbsp; | &nbsp; <span>=ODD</span>(3.2) ← 5</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=EVEN(رقم)</code> أو <code>=ODD(رقم)</code></div>
+                </div>
+
+                <!-- LARGE / SMALL -->
+                <div class="func-card">
+                    <span class="func-badge">🔄 تانية</span>
+                    <div class="func-name">=LARGE / =SMALL</div>
+                    <div class="func-purpose">📊 الترتيب</div>
+                    <div class="func-desc">LARGE ترجع أكبر قيمة رقم k، SMALL ترجع أصغر قيمة رقم k.</div>
+                    <div class="func-example"><span>=LARGE</span>(A1:A10,2) ← ثاني أكبر &nbsp; | &nbsp; <span>=SMALL</span>(A1:A10,2) ← ثاني أصغر</div>
+                    <div class="func-how"><strong>كيف تستخدم:</strong> <code>=LARGE(نطاق, k)</code> أو <code>=SMALL(نطاق, k)</code></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- القواعد الذهبية -->
+        <!-- ============================================================= -->
+        <div style="margin-top: 2rem;">
+            <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; text-align:center;">
+                🏆 3 قواعد ذهبية
+            </h2>
+            <div class="golden-rules">
+                <div class="rule-card">
+                    <div class="num">1</div>
+                    <div class="text">أي دالة لازم تبدأ بعلامة <code>=</code></div>
+                </div>
+                <div class="rule-card">
+                    <div class="num">2</div>
+                    <div class="text">بين الأقواس <code>( )</code> بتحطي الخلايا أو الشرط</div>
+                </div>
+                <div class="rule-card">
+                    <div class="num">3</div>
+                    <div class="text">بين أكتر من شرط حطي <code>;</code> إذا إكسل تبعك عربي</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>📘 المرجع الشامل لدوال إكسل · كل ما تحتاجه للامتحان العملي · <span>2026</span></p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================= -->
+    <script>
+        (function() {
+
+            // ===== الثيم =====
+            const toggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const thumb = document.querySelector('.toggle-thumb');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                html.setAttribute('data-theme', 'dark');
+                thumb.style.transform = 'translateX(20px)';
+            }
+
+            toggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (html.getAttribute('data-theme') === 'dark') {
+                    html.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    thumb.style.transform = 'translateX(0)';
+                } else {
+                    html.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    thumb.style.transform = 'translateX(20px)';
+                }
+            });
+
+            // ===== التبويبات =====
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = {
+                tab1: document.getElementById('tab1'),
+                tab2: document.getElementById('tab2'),
+                tab3: document.getElementById('tab3'),
+                tab4: document.getElementById('tab4'),
+                tab5: document.getElementById('tab5'),
+                tab6: document.getElementById('tab6')
+            };
+
+            tabs.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabs.forEach(b => b.classList.remove('active'));
+                    Object.values(contents).forEach(c => c.classList.remove('active'));
+
+                    this.classList.add('active');
+                    const target = this.dataset.tab;
+                    if (contents[target]) contents[target].classList.add('active');
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

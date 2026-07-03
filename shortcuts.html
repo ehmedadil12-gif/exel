@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⌨️ اختصارات وواجهة إكسل</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* إضافات خاصة */
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .shortcut-card {
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(160%);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.6rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .shortcut-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .shortcut-key {
+            background: var(--primary-glow);
+            padding: 0.3rem 1rem;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            min-width: 80px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .shortcut-desc {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .q-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .q-card {
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(160%);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.6rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+        }
+
+        .q-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .q-text .num {
+            color: var(--primary);
+            font-weight: 800;
+            min-width: 28px;
+        }
+
+        .tf-answer {
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .tf-answer.true {
+            background: #dcfce7;
+            color: var(--success);
+        }
+        .tf-answer.false {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        [data-theme="dark"] .tf-answer.true {
+            background: #14532d;
+            color: #86efac;
+        }
+        [data-theme="dark"] .tf-answer.false {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        @media (max-width: 768px) {
+            .shortcut-grid {
+                grid-template-columns: 1fr;
+            }
+            .shortcut-card {
+                padding: 0.8rem 1rem;
+                flex-wrap: wrap;
+            }
+            .shortcut-key {
+                font-size: 0.9rem;
+                min-width: 60px;
+                padding: 0.2rem 0.6rem;
+            }
+            .q-card {
+                padding: 1rem 1rem;
+            }
+            .q-text {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-brand">
+                <h1>⌨️ اختصارات وواجهة إكسل</h1>
+                <div class="sub">كل ما تحتاجه من اختصارات ومكونات الواجهة</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <nav class="nav-links">
+                    <a href="index.html">📌 الدوال</a>
+                    <a href="questions.html">📝 الأسئلة</a>
+                    <a href="shortcuts.html" class="active">⌨️ اختصارات</a>
+                </nav>
+                <div class="theme-toggle" id="themeToggle" role="button" aria-label="تبديل الوضع">
+                    <span>🌙</span>
+                    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                    <span>☀️</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs" id="tabContainer">
+            <button class="tab-btn active" data-tab="tab1">⌨️ اختصارات إكسل</button>
+            <button class="tab-btn" data-tab="tab2">🖥️ واجهة إكسل</button>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: اختصارات إكسل -->
+        <!-- ============================================================= -->
+        <div class="tab-content active" id="tab1">
+            <div class="shortcut-grid">
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + S</span>
+                    <span class="shortcut-desc">حفظ الملف</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">F12</span>
+                    <span class="shortcut-desc">حفظ باسم (Save As)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + N</span>
+                    <span class="shortcut-desc">إنشاء ملف جديد</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + O</span>
+                    <span class="shortcut-desc">فتح ملف موجود</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Alt + F4</span>
+                    <span class="shortcut-desc">إغلاق الملف</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Shift + F11</span>
+                    <span class="shortcut-desc">إدراج ورقة عمل جديدة</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + Z</span>
+                    <span class="shortcut-desc">تراجع (Undo)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + Y</span>
+                    <span class="shortcut-desc">إعادة (Redo)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + C</span>
+                    <span class="shortcut-desc">نسخ</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + X</span>
+                    <span class="shortcut-desc">قص</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + V</span>
+                    <span class="shortcut-desc">لصق</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + A</span>
+                    <span class="shortcut-desc">تحديد الكل</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + B</span>
+                    <span class="shortcut-desc">تنسيق غامق (Bold)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + I</span>
+                    <span class="shortcut-desc">تنسيق مائل (Italic)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Ctrl + U</span>
+                    <span class="shortcut-desc">تنسيق مسطر (Underline)</span>
+                </div>
+
+                <div class="shortcut-card">
+                    <span class="shortcut-key">Shift + F5</span>
+                    <span class="shortcut-desc">عرض الشرائح من البداية</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: واجهة إكسل -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab2">
+            <div class="q-grid">
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">1.</span> ما اسم الشريط الذي يحتوي على أوامر تنسيق النصوص؟</div>
+                    <span class="tf-answer true">✅ الصفحة الرئيسية (Home)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">2.</span> أين توجد أزرار التكبير والتصغير؟</div>
+                    <span class="tf-answer true">✅ شريط العنوان (Title Bar)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">3.</span> ما اسم المنطقة التي تعرض صورة مصغرة للشرائح؟</div>
+                    <span class="tf-answer true">✅ قائمة شرائح العرض (Slide Menu)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">4.</span> أين توجد أدوات الوصول السريع؟</div>
+                    <span class="tf-answer true">✅ شريط أدوات الوصول السريع (Quick Access Toolbar)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">5.</span> ما اسم الشريط الذي يحتوي على خيارات إدراج الصور والجداول؟</div>
+                    <span class="tf-answer true">✅ إدراج (Insert)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">6.</span> أين تظهر المالحظات الخاصة بالشريحة؟</div>
+                    <span class="tf-answer true">✅ جزء المالحظات (Notes Pane)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">7.</span> ما اسم الشريط الذي يحتوي على تأثيرات الانتقال بين الشرائح؟</div>
+                    <span class="tf-answer true">✅ انتقالات (Transitions)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">8.</span> أين توجد خيارات الطباعة؟</div>
+                    <span class="tf-answer true">✅ ملف (File) ← طباعة (Print)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">9.</span> ما اسم الشريط الذي يحتوي على خيارات الرسوم المتحركة؟</div>
+                    <span class="tf-answer true">✅ رسوم متحركة (Animations)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">10.</span> أين توجد خيارات تغيير تصميم الشرائح؟</div>
+                    <span class="tf-answer true">✅ تصميم (Design)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">11.</span> ما اسم الشريط الذي يحتوي على خيارات عرض الشرائح؟</div>
+                    <span class="tf-answer true">✅ عرض الشرائح (Slide Show)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">12.</span> أين توجد خيارات إدراج الرأس والتذييل؟</div>
+                    <span class="tf-answer true">✅ إدراج (Insert) ← مجموعة نص</span>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>⌨️ جميع الاختصارات ومكونات الواجهة المستخلصة من ملف المقرر · 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

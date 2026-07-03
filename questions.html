@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📝 أسئلة امتحان إكسل</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* إضافات خاصة بصفحة الأسئلة */
+        .q-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .q-card {
+            background: var(--surface);
+            backdrop-filter: blur(18px) saturate(160%);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.6rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all var(--transition);
+        }
+
+        .q-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .q-text .num {
+            color: var(--primary);
+            font-weight: 800;
+            min-width: 28px;
+        }
+
+        .tf-answer {
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .tf-answer.true {
+            background: #dcfce7;
+            color: var(--success);
+        }
+        .tf-answer.false {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        [data-theme="dark"] .tf-answer.true {
+            background: #14532d;
+            color: #86efac;
+        }
+        [data-theme="dark"] .tf-answer.false {
+            background: #7f1d1d;
+            color: #fca5a5;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.4rem;
+        }
+
+        .option {
+            background: var(--bg-start);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .option.correct::after {
+            content: ' ✅';
+        }
+
+        [data-theme="dark"] .option.correct {
+            background: #14532d;
+            border-color: #22c55e;
+            color: #86efac;
+        }
+
+        .answer-box {
+            display: inline-block;
+            background: var(--primary-glow);
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .q-card {
+                padding: 1rem 1rem;
+            }
+            .q-text {
+                font-size: 0.95rem;
+            }
+            .options {
+                gap: 0.4rem;
+            }
+            .option {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.7rem;
+            }
+            .tf-answer {
+                font-size: 0.8rem;
+                padding: 0.1rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-brand">
+                <h1>📝 أسئلة امتحان إكسل</h1>
+                <div class="sub">كل سؤال محتمل من ملف المقرر · 2026</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+                <nav class="nav-links">
+                    <a href="index.html">📌 الدوال</a>
+                    <a href="questions.html" class="active">📝 الأسئلة</a>
+                    <a href="shortcuts.html">⌨️ اختصارات</a>
+                </nav>
+                <div class="theme-toggle" id="themeToggle" role="button" aria-label="تبديل الوضع">
+                    <span>🌙</span>
+                    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                    <span>☀️</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== TABS ===== -->
+        <div class="tabs" id="tabContainer">
+            <button class="tab-btn active" data-tab="tab1">✅ صح / خطأ</button>
+            <button class="tab-btn" data-tab="tab2">🔘 اختيار من متعدد</button>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: صح / خطأ -->
+        <!-- ============================================================= -->
+        <div class="tab-content active" id="tab1">
+            <div class="q-grid">
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">1.</span> تبدأ جميع الصيغ في إكسل بعلامة =</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">2.</span> يمكن استخدام دالة COUNT لحساب عدد الخلايا غير الفارغة</div>
+                    <span class="tf-answer false">❌ خطأ (COUNTA هي الصحيحة)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">3.</span> دالة IF تستخدم لتنفيذ شرط منطقي</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">4.</span> اختصار حفظ الملف هو Ctrl + S</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">5.</span> دالة ROUND تقرب الرقم إلى أقرب عدد صحيح فقط</div>
+                    <span class="tf-answer false">❌ خطأ (يمكن تحديد عدد المنازل العشرية)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">6.</span> شريط الصيغ (Formula Bar) يعرض محتوى الخلية المحددة</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">7.</span> دالة AVERAGE تحسب مجموع الأرقام في النطاق</div>
+                    <span class="tf-answer false">❌ خطأ (تحسب المتوسط وليس المجموع)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">8.</span> يمكن إدراج مخطط بياني من تبويب "إدراج" (Insert)</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">9.</span> دالة COUNTIF تحسب الخلايا التي تحقق شرطاً واحداً</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">10.</span> اختصار F12 يستخدم لفتح ملف جديد</div>
+                    <span class="tf-answer false">❌ خطأ (F12 للحفظ باسم، Ctrl+N للجديد)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">11.</span> دالة MAX ترجع أكبر قيمة في النطاق</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">12.</span> يمكن تغيير لون خلفية الشريحة من تبويب "تصميم" (Design)</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">13.</span> دالة VLOOKUP تبحث في صفوف (أفقياً)</div>
+                    <span class="tf-answer false">❌ خطأ (تبحث عمودياً)</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">14.</span> يمكن إضافة رأس وتذييل للصفحة من تبويب "إدراج"</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">15.</span> دالة SUMIF تجمع الخلايا بناءً على شرط واحد</div>
+                    <span class="tf-answer true">✅ صح</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: اختيار من متعدد -->
+        <!-- ============================================================= -->
+        <div class="tab-content" id="tab2">
+            <div class="q-grid">
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">1.</span> أي من الدوال التالية تستخدم لحساب المتوسط الحسابي؟</div>
+                    <div class="options">
+                        <span class="option">SUM</span>
+                        <span class="option correct">AVERAGE</span>
+                        <span class="option">COUNT</span>
+                    </div>
+                    <div class="answer-box">الإجابة: AVERAGE</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">2.</span> ما هو اختصار حفظ الملف باسم جديد؟</div>
+                    <div class="options">
+                        <span class="option">Ctrl + S</span>
+                        <span class="option correct">F12</span>
+                        <span class="option">Ctrl + N</span>
+                    </div>
+                    <div class="answer-box">الإجابة: F12</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">3.</span> أي دالة تستخدم لعد الخلايا التي تحقق شرطاً واحداً؟</div>
+                    <div class="options">
+                        <span class="option correct">COUNTIF</span>
+                        <span class="option">COUNTIFS</span>
+                        <span class="option">COUNTA</span>
+                    </div>
+                    <div class="answer-box">الإجابة: COUNTIF</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">4.</span> ما هو تبويب إدراج مخطط بياني؟</div>
+                    <div class="options">
+                        <span class="option">الصفحة الرئيسية</span>
+                        <span class="option correct">إدراج (Insert)</span>
+                        <span class="option">تصميم</span>
+                    </div>
+                    <div class="answer-box">الإجابة: إدراج (Insert)</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">5.</span> أي دالة ترجع ثاني أصغر قيمة في نطاق؟</div>
+                    <div class="options">
+                        <span class="option">MIN</span>
+                        <span class="option correct">SMALL(نطاق, 2)</span>
+                        <span class="option">LARGE(نطاق, 2)</span>
+                    </div>
+                    <div class="answer-box">الإجابة: SMALL(نطاق, 2)</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">6.</span> ما هو اختصار فتح ملف جديد؟</div>
+                    <div class="options">
+                        <span class="option correct">Ctrl + N</span>
+                        <span class="option">Ctrl + O</span>
+                        <span class="option">Ctrl + S</span>
+                    </div>
+                    <div class="answer-box">الإجابة: Ctrl + N</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">7.</span> أي دالة تستخدم لتقريب رقم لأقرب عدد زوجي؟</div>
+                    <div class="options">
+                        <span class="option">ROUND</span>
+                        <span class="option correct">EVEN</span>
+                        <span class="option">ODD</span>
+                    </div>
+                    <div class="answer-box">الإجابة: EVEN</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">8.</span> ما هو المكون الذي يعرض محتوى الخلية المحددة؟</div>
+                    <div class="options">
+                        <span class="option">شريط الحالة</span>
+                        <span class="option correct">شريط الصيغ (Formula Bar)</span>
+                        <span class="option">شريط العنوان</span>
+                    </div>
+                    <div class="answer-box">الإجابة: شريط الصيغ (Formula Bar)</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">9.</span> أي دالة تبحث عن قيمة في عمود وترجع قيمة من عمود آخر؟</div>
+                    <div class="options">
+                        <span class="option">LOOKUP</span>
+                        <span class="option correct">VLOOKUP</span>
+                        <span class="option">HLOOKUP</span>
+                    </div>
+                    <div class="answer-box">الإجابة: VLOOKUP</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">10.</span> ما هو اختصار عرض الشرائح من البداية؟</div>
+                    <div class="options">
+                        <span class="option">F5</span>
+                        <span class="option correct">Shift + F5</span>
+                        <span class="option">Ctrl + F5</span>
+                    </div>
+                    <div class="answer-box">الإجابة: Shift + F5</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">11.</span> أي دالة تستخدم لدمج نصوص من خلايا مختلفة؟</div>
+                    <div class="options">
+                        <span class="option correct">CONCATENATE</span>
+                        <span class="option">LEFT</span>
+                        <span class="option">MID</span>
+                    </div>
+                    <div class="answer-box">الإجابة: CONCATENATE</div>
+                </div>
+
+                <div class="q-card">
+                    <div class="q-text"><span class="num">12.</span> ما هو امتداد ملف إكسل الافتراضي؟</div>
+                    <div class="options">
+                        <span class="option">.docx</span>
+                        <span class="option correct">.xlsx</span>
+                        <span class="option">.pptx</span>
+                    </div>
+                    <div class="answer-box">الإجابة: .xlsx</div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>📝 جميع الأسئلة مستخلصة من ملف مقرر تقنيات المعلومات · امتحان إكسل 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
